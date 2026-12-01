@@ -4,61 +4,86 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Join Now - Code CLA</title>
-    <link rel="stylesheet" href="style.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body>
-    <!-- Header -->
-        <header>
-        <nav>
-            <div class="logo">
-                <img src="assets/logo.svg" alt="" class="title-logo">
-                <a href="index.html">CodeCLA</a>
-            </div>
-            <div class="nav-cta">
-                <!-- <a href="https://codecla.com/register">Register</a> -->
-                <h2>Register</h2>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Martel+Sans:wght@300;400;600;700;800&family=Noto+Sans+Khojki&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-primary: #8053FF;
+        --color-body: #23155B;
+        --color-gray-light: #817d8e;
+        --color-white: #ffffff;
+        --color-background: #f4f4f4;
+        --color-dark-purple: #1a0f47;
+
+        --font-display: "Martel Sans", "Noto Sans Khojki", sans-serif;
+        --font-sans: "Martel Sans", "Noto Sans Khojki", sans-serif;
+      }
+        </style>
+    </head>
+    <body class="bg-background text-body font-sans text-[0.9rem] leading-6 font-light antialiased min-h-screen flex flex-col">
+    <!-- Header / Navigation -->
+    <header class="bg-background border-b border-body/10">
+        <nav class="max-w-350 mx-auto px-[2.5%] py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3 text-body text-base">
+                <img src="assets/logo.svg" alt="CodeCLA logo" class="h-8 w-8">
+                <a href="index.html" class="font-display font-bold text-body">CodeCLA</a>
             </div>
         </nav>
     </header>
-    <!-- Main content -->
-    <main>
-        <!-- authentication coontainer -->
-     <section class="split-auth-container">
-            <div class="auth-image-side">
-                <img src="assets/coding.png" alt="Decorativ logo"  class="split-coding">
-            </div>
-        <div class="auth-data-side">
-            <form action="#" method="post" class="auth-form">
-                <div class="form-content-signup">
-                <h2>Join Now!</h2>
+
+    <!-- Main Two-Column Split Layout -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-2">
+        <!-- Left Panel: Dark Purple with Coder Illustration -->
+        <section class="bg-dark-purple text-white flex flex-col items-center justify-center p-10 lg:p-16">
+            <img src="assets/coding.png" alt="Coder illustration" class="w-full max-w-sm object-contain">
+        </section>
+
+        <!-- Right Panel: White Form Card -->
+        <section class="bg-background flex items-center justify-center p-6 sm:p-12">
+            <form action="#" method="post" class="auth-form bg-white w-full max-w-100 p-6 rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.04)] flex flex-col justify-center gap-2.5">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-primary text-center mb-2">
+                        Join Now!
+                    </h2>
                 </div>
-                <div class="form-group">
-                    <input type="text" name="firstname" id="firstname" placeholder="First Name">
+
+                <div>
+                    <input type="text" name="firstname" id="firstname" placeholder="First Name" required
+                        class="w-full bg-background text-body placeholder:text-gray-light border border-gray-light/30 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary">
                 </div>
-                <div class="form-group">
-                    <input type="text" name="lastname" id="lastname" placeholder="Last Name">
+
+                <div>
+                    <input type="text" name="lastname" id="lastname" placeholder="Last Name" required
+                        class="w-full bg-background text-body placeholder:text-gray-light border border-gray-light/30 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary">
                 </div>
-                <div class="form-group">
-                    <input type="email" name="email" id="email" placeholder="Email">
+
+                <div>
+                    <input type="email" name="email" id="email" placeholder="Email" required
+                        class="w-full bg-background text-body placeholder:text-gray-light border border-gray-light/30 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary">
                 </div>
-                <div class="form-group">
-                    <input type="password" name="password" id="password" minlength="8" placeholder="Password" required autocomplete="new-password">
+
+                <div>
+                    <input type="password" name="password" id="password" minlength="8" placeholder="Password" required autocomplete="new-password"
+                        class="w-full bg-background text-body placeholder:text-gray-light border border-gray-light/30 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary">
                 </div>
-                <button type="submit" class="btn-primary-join">Sign Up</button>
-              <!-- link to signin page -->
-                <div class="auth-account">
-                <p>Already have an account? <a href="signin.html">Login</a></p>
+
+                <button type="submit" class="block w-[60%] mx-auto mt-2 py-3.5 px-4 rounded-lg bg-body text-white font-sans text-base font-bold hover:bg-primary transition cursor-pointer">
+                    Sign Up
+                </button>
+
+                <!-- Link to Signin Page -->
+                <div class="text-center text-[0.9rem] text-gray-light pt-2">
+                    <p>Already have an account? <a href="signin.html" class="font-bold text-primary hover:underline">Login</a></p>
                 </div>
             </form>
-        </div>
-     </section>
+        </section>
     </main>
-    <!-- Footer (consistent with page 1) -->
-    <footer>
-        <div class="footer">
-            <p>&copy; Your Considerate Programming Platform. All rights reserved.</p>
-        </div>
+
+    <!-- Footer -->
+    <footer class="p-4 text-center text-body text-xs bg-background">
+        <p>&copy; Your Considerate Programming Platform. All rights reserved.</p>
     </footer>
 </body>
 </html>

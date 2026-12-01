@@ -4,168 +4,274 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Code CLA</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Martel+Sans:wght@300;400;600;700;800&family=Noto+Sans+Khojki&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-primary: #8053FF;
+        --color-body: #23155B;
+        --color-gray-light: #817d8e;
+        --color-white: #ffffff;
+        --color-background: #f4f4f4;
+        --color-dark-purple: #1a0f47;
+
+        --font-display: "Martel Sans", "Noto Sans Khojki", sans-serif;
+        --font-sans: "Martel Sans", "Noto Sans Khojki", sans-serif;
+      }
+    </style>
 </head>
 <body>
     <!-- Navbar -->
-    <header>
-        <nav>
-            <div class="logo">
-                <img src="assets/logo.svg" alt="" class="title-logo">
-                <a href="index.html">
-                    <span class="logo-full">CodeCLA</span>
-                    <span class="logo-short">CLA</span>
+    <header class="sticky top-0 z-50 bg-background">
+        <nav class="max-w-350 mx-auto px-[2.5%] py-6 flex items-center gap-6">
+            <!-- Logo -->
+            <div class="flex items-center gap-3 text-body text-base">
+                <img src="assets/logo.svg" alt="CodeCLA logo" class="h-8 w-8">
+                <a href="index.html" class="font-display font-bold text-body">
+                    <span class="hidden sm:inline">CodeCLA</span>
+                    <span class="sm:hidden">CLA</span>
                 </a>
             </div>
-            <ul class="nav-links">
-                <li><a href="forcoders.html">For Coders</a></li>
-                <li><a href="fordevelopers.html">For Developers</a></li>
+
+            <!-- Nav Links (pushed right next to CTA via md:ml-auto) -->
+            <ul class="hidden md:flex items-center gap-8 md:ml-auto text-[0.95rem] font-semibold text-body whitespace-nowrap">
+                <li><a href="forcoders.html" class="hover:text-primary transition-colors">For Coders</a></li>
+                <li><a href="fordevelopers.html" class="hover:text-primary transition-colors">For Developers</a></li>
             </ul>
-            <div class="nav-cta">
-                <!-- <a href="https://codecla.com/register">Register</a> -->
-                <h2>Register</h2>
-                <a href="signup.html" class="btn-nav">Join Now</a>
+
+            <!-- Nav CTA -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="signup.html" class="inline-block bg-primary text-background font-bold px-6 py-2.5 border-2 border-body rounded-[5px] hover:bg-body hover:text-white transition">
+                    Join Now
+                </a>
             </div>
-            <button type="button" class="menu-toggle" aria-label="Toggle navigation">
-            ☰
+
+            <!-- Mobile Toggle -->
+            <button type="button" id="menu-toggle" class="md:hidden ml-auto text-[28px] text-primary leading-none cursor-pointer" aria-label="Toggle navigation">
+                ☰
             </button>
         </nav>
     </header>
 
-    <!-- hero section-->
+
+        <!-- hero section -->
     <main>
-        <section class="hero-section">
-            <div class="hero-card">
-                <h1>The Place for Competitive Programmers</h1>
-                <p class="hero-descript">
+        <section class="flex items-center justify-center text-center px-[5%] w-full bg-background">
+            <div class="p-8 max-w-3xl mx-auto">
+                <h1 class="font-display font-bold text-3xl sm:text-4xl leading-tight text-body mb-4">
+                    The Place for Competitive Programmers
+                </h1>
+                <p class="max-w-150 mx-auto text-base text-body mb-6">
                     CodeCLA is where programmers participate in programming contests, solve algorithm and data structure challenges and become part of an awesome community.
                 </p>
-                <div class="hero-buttons">
-                <a href="becomeacoder.html" class="btn-primary">Become a coder</a>
-                <a href="becomeamanager.html" class="btn-secondary">Become a manager</a>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-2">
+                    <a href="becomeacoder.html" class="w-full sm:w-auto inline-block bg-primary text-white border-2 border-body px-4 py-2 rounded-[5px] font-bold hover:bg-body transition">
+                        Become a Coder
+                    </a>
+                    <a href="becomeamanager.html" class="w-full sm:w-auto inline-block bg-gray-light text-white border-2 border-body px-4 py-2 rounded-[5px] font-bold hover:bg-body transition">
+                        Become a Manager
+                    </a>
                 </div>
             </div>
         </section>
 
-    <!-- practice section-->
-        <section class="practice-section">
-            <div class="practice-card">
-                <h2>Practice to level-up</h2>
-                <ul class="practice-content">
-                    <li>1K <br> Problems for Practice </li>
-                    <li>100+ <br> Coders</li>
-                    <li>10 <br> Programming Languages</li>
-                    <li>130K <br> Submissions</li>
+        <!-- practice section -->
+        <section class="px-[5%] text-center bg-background">
+            <div class="p-8 max-w-4xl mx-auto">
+                <h2 class="font-display text-[1.6rem] font-bold text-primary mb-6">
+                    Practice to level-up
+                </h2>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-125auto p-4">
+                    <li class="flex flex-col justify-center items-center bg-white p-4 font-bold rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.02)]">
+                        1K <br> Problems for Practice
+                    </li>
+                    <li class="flex flex-col justify-center items-center bg-white p-4 font-bold rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.02)]">
+                        100+ <br> Coders
+                    </li>
+                    <li class="flex flex-col justify-center items-center bg-white p-4 font-bold rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.02)]">
+                        10 <br> Programming Languages
+                    </li>
+                    <li class="flex flex-col justify-center items-center bg-white p-4 font-bold rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.02)]">
+                        130K <br> Submissions
+                    </li>
                 </ul>
             </div>
         </section>
 
-    <!-- coders section-->
-        <section class="coders-section">
-            <div class="coders-card">
-                <h2>For Coders</h2>
-                <h3>What you will <span>gain...</span></h3>
-                    <p>You are a coder who wants to level-up his skills in coding and problem solving? Here is what we provide...</p>
-                <ul class="coders-content">
-                    <li>Rich set of practise problems<span class="mobile-hide-dot">.</span><br class="mobile-break">Access a rich library to enhance your skills<span class="mobile-hide-dot">.</span></li>
-                    <li>Constant feedback<span class="mobile-hide-dot">.</span><br class="mobile-break">Receive personalised insights and help to improve<span class="mobile-hide-dot">.</span></li>
-                    <li>Universal Contests<span class="mobile-hide-dot">.</span><br class="mobile-break">Compete in regularly scheduled contests from around the world<span class="mobile-hide-dot">.</span></li>
-                    <li>Sharing is caring<span class="mobile-hide-dot">.</span><br class="mobile-break">Connect with like minded individuals, and tackle challenges together<span class="mobile-hide-dot">.</span></li>
-                    <li>Track your progress and improve your rating<span class="mobile-hide-dot">.</span></li>
-                    <li>Detailed solutions for problems<span class="mobile-hide-dot">.</span></li>
+        <!-- coders section -->
+        <section class="px-[5%] w-full bg-background">
+            <div class="max-w-6xl mx-auto text-left p-8">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-primary mb-4">
+                    For Coders
+                </h2>
+                <h3 class="font-display text-2xl font-bold text-body mb-4">
+                    What you will <span class="text-primary font-bold">gain...</span>
+                </h3>
+                <p class="text-[0.9rem] font-semibold text-body mb-8">
+                    You are a coder who wants to level-up his skills in coding and problem solving? Here is what we provide...
+                </p>
+
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+                    <li class="bg-white p-5 pl-9 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.02)] bg-[url('assets/ok.svg')] bg-no-repeat bg-position-[0.75rem_1.4rem] bg-size-[1rem]">
+                        <span class>Rich set of practise problems</span><span class="hidden md:inline mr-1">.</span><br class="md:hidden">Access a rich library to enhance your skills<span class="hidden md:inline">.</span>
+                    </li>
+                    <li class="bg-white p-5 pl-9 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.02)] bg-[url('assets/ok.svg')] bg-no-repeat bg-position-[0.75rem_1.4rem] bg-size-[1rem]">
+                        <span class>Constant feedback</span><span class="hidden md:inline mr-1">.</span><br class="md:hidden">Receive personalised insights and help to improve<span class="hidden md:inline">.</span>
+                    </li>
+                    <li class="bg-white p-5 pl-9 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.02)] bg-[url('assets/ok.svg')] bg-no-repeat bg-position-[0.75rem_1.4rem] bg-size-[1rem]">
+                        <span class>Universal Contests</span><span class="hidden md:inline mr-1">.</span><br class="md:hidden">Compete in regularly scheduled contests from around the world<span class="hidden md:inline">.</span>
+                    </li>
+                    <li class="bg-white p-5 pl-9 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.02)] bg-[url('assets/ok.svg')] bg-no-repeat bg-position-[0.75rem_1.4rem] bg-size-[1rem]">
+                        <span class>Sharing is caring</span><span class="hidden md:inline mr-1">.</span><br class="md:hidden">Connect with like minded individuals, and tackle challenges together<span class="hidden md:inline">.</span>
+                    </li>
+                    <li class="bg-white p-5 pl-9 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.02)] bg-[url('assets/ok.svg')] bg-no-repeat bg-position-[0.75rem_1.4rem] bg-size-[1rem]">
+                        Track your progress and improve your rating<span class="hidden md:inline">.</span>
+                    </li>
+                    <li class="bg-white p-5 pl-9 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.02)] bg-[url('assets/ok.svg')] bg-no-repeat bg-position-[0.75rem_1.4rem] bg-size-[1rem]">
+                        Detailed solutions for problems<span class="hidden md:inline">.</span>
+                    </li>
                 </ul>
-                <div class="coders-button">
-                    <a href="joincoderscommunity.html" class="btn-primary">Join coders community</a>
+
+                <div class="pt-8">
+                    <a href="joincoderscommunity.html" class="inline-block bg-primary text-white border-2 border-body px-4 py-2 rounded-[5px] font-bold hover:bg-body transition">
+                        Join coders community
+                    </a>
                 </div>
             </div>
         </section>
 
-    <!-- managers section-->
-        <section class="managers-section">
-            <div class="managers-card">
-                <h2>For Managers</h2>
-                <h3>Access <span>high-professional </span>platform for coding challenges design...</h3>
-                <ul class="managers-content">
-                    <li>Craft tailored coding challenges suited to your needs and objectives<span class="mobile-hide-dot">.</span></li>
-                    <li>Choose from a wide range of problem types including algorithmic, data structures, puzzles and more<span class="mobile-hide-dot">.</span></li>
-                    <li>Collaborate with colleagues or peers in creating and refining coding challenges<span class="mobile-hide-dot">.</span></li>
-                    <li>Ergonomic tools for challenge design<span class="mobile-hide-dot">.</span></li>
-                    <li>Design challenges that align perfectly with your recruitment criteria<span class="mobile-hide-dot">.</span></li>
-                    <li>Access dedicated support from out team of expects<span class="mobile-hide-dot">.</span></li>
+
+            <!-- managers section -->
+        <section class="px-[5%] w-full bg-background">
+            <div class="max-w-6xl mx-auto text-left p-8">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-primary mb-4">
+                    For Managers
+                </h2>
+                <h3 class="font-display text-2xl font-semibold text-body leading-[1.4] mb-8">
+                    Access <span class="text-primary font-bold">high-professional</span> platform for coding challenges design...
+                </h3>
+
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+                    <li class="bg-white p-5 pl-9 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.02)] bg-[url('assets/ok.svg')] bg-no-repeat bg-position-[0.75rem_1.4rem] bg-size-[1rem]">
+                        Craft tailored coding challenges suited to your needs and objectives<span class="hidden md:inline">.</span>
+                    </li>
+                    <li class="bg-white p-5 pl-9 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.02)] bg-[url('assets/ok.svg')] bg-no-repeat bg-position-[0.75rem_1.4rem] bg-size-[1rem]">
+                        Choose from a wide range of problem types including algorithmic, data structures, puzzles and more<span class="hidden md:inline">.</span>
+                    </li>
+                    <li class="bg-white p-5 pl-9 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.02)] bg-[url('assets/ok.svg')] bg-no-repeat bg-position-[0.75rem_1.4rem] bg-size-[1rem]">
+                        Collaborate with colleagues or peers in creating and refining coding challenges<span class="hidden md:inline">.</span>
+                    </li>
+                    <li class="bg-white p-5 pl-9 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.02)] bg-[url('assets/ok.svg')] bg-no-repeat bg-position-[0.75rem_1.4rem] bg-size-[1rem]">
+                        Ergonomic tools for challenge design<span class="hidden md:inline">.</span>
+                    </li>
+                    <li class="bg-white p-5 pl-9 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.02)] bg-[url('assets/ok.svg')] bg-no-repeat bg-position-[0.75rem_1.4rem] bg-size-[1rem]">
+                        Design challenges that align perfectly with your recruitment criteria<span class="hidden md:inline">.</span>
+                    </li>
+                    <li class="bg-white p-5 pl-9 rounded-lg shadow-[0_4px_6px_rgba(0,0,0,0.02)] bg-[url('assets/ok.svg')] bg-no-repeat bg-position-[0.75rem_1.4rem] bg-size-[1rem]">
+                        Access dedicated support from our team of experts<span class="hidden md:inline">.</span>
+                    </li>
                 </ul>
-                 <div class="managers-button">
-                    <a href="joinmangersscommunity.html" class="btn-primary">Join managers community</a>
+
+                <div class="pt-8">
+                    <a href="joinmangersscommunity.html" class="inline-block bg-primary text-white border-2 border-body px-4 py-2 rounded-[5px] font-bold hover:bg-body transition">
+                        Join managers community
+                    </a>
                 </div>
             </div>
         </section>
 
-    <!-- showcase section-->
-        <section class="showcase-section">
-        <div class="showcase-alignment">
-            <div class="showcase-img">
-                <img src="assets/team.svg" alt="" class="showcase-img">
+        <!-- showcase section -->
+        <section class="flex items-center justify-center py-12 px-[5%] w-full bg-background">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center md:items-start w-full gap-8">
+                <div class="w-full md:w-auto shrink-0">
+                    <img src="assets/team.svg" alt="CodeCLA team" class="w-full md:w-60 h-80 object-cover object-left rounded-r-[25px] md:-ml-[3vw] block">
+                </div>
+                <div class="text-left md:pl-8 max-w-xl">
+                    <img src="assets/logo.svg" alt="CodeCLA logo" class="h-10 w-10 mb-4">
+                    <h2 class="font-display text-2xl font-semibold text-body mb-6">
+                        Brought to you by CLA
+                    </h2>
+                    <p class="leading-[1.6] text-body text-base">
+                        Join the Ultimate Hub for competitive programmers. Access a dashboard of tools for high quality challenge design.
+                    </p>
+                </div>
             </div>
-            <div class="showcase-card">
-                <div class="logo1">
-                <img src="assets/logo.svg" alt="" class="showcase-logo">
-                <h2>Brought to you by CLA</h2>
-                <p>Join the Ultimate Hub for competitive programmers. Access a dashboard of tools for high quality challenge design.</p>
-            </div>
-        </div>
-        </div>
         </section>
 
-    <!-- testimonial-->
-        <section class="testimonial-section">
-            <h2>Testimonial</h2>
-            <div class="testimonial-card">
-                <blockquote>
+                <!-- testimonial section -->
+        <section class="py-12 px-[5%] text-center bg-background">
+            <h2 class="font-display text-[2rem] font-bold text-primary mb-12">
+                Testimonial
+            </h2>
+            <div class="testimonial-card bg-white p-8 rounded-xl max-w-100 mx-auto shadow-[0_4px_15px_rgba(0,0,0,0.02)] mb-8">
+                <blockquote class="text-[0.9rem] text-left mb-6 text-body">
                     "This platform is an absolute game-changer for competitive programmers. The extensive range of problems and challenges offered here truly hones your skills and prepares you for any coding competition. With detailed solutions and an active community, it's the perfect environment to sharpen your coding prowess."
                 </blockquote>
-                <img src="assets/coding.png" alt="" class="test-image">
-                <p class="author"> June Cha <br><cite>Software Engineer</cite></p>
+                <img src="assets/coding.png" alt="June Cha" class="test-image block mx-auto w-48 h-48 object-cover rounded-full mb-4">
+                <p class="author font-bold text-body">
+                    June Cha <br>
+                    <cite class="font-light not-italic text-gray-light">Software Engineer</cite>
+                </p>
 
-            <div class="test-button">
-                <a href="#" id="prev-btn" class="btn-primary">Previous</a>
-                <a href="#" id="next-btn" class="btn-primary">Next</a>
-        </div>
-        </div>
-    </section>
-
+                <div class="pt-8 flex items-center justify-center gap-3">
+                    <a href="#" id="prev-btn" class="inline-block bg-primary text-white border-2 border-body px-4 py-2 rounded-[5px] font-bold hover:bg-body transition">
+                        Previous
+                    </a>
+                    <a href="#" id="next-btn" class="inline-block bg-primary text-white border-2 border-body px-4 py-2 rounded-[5px] font-bold hover:bg-body transition">
+                        Next
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- contact us -->
-    <section class="contact-section">
-    <div class="contact-card">
-        <form class="contact-form" novalidate>
-            <div>
-            <h3>Contact Us</h3>
-            </div>
-            <div class="contact-input-group">
-                <label for="contact-name">Name</label>
-                <div class="isolated-wrapper">
-                <input type="text" id="contact-name" class="contact-name" name="name" placeholder="" required>
-                <span class="custom-placeholder"><span class="isolated-word">Your</span> Name</span>
+    <!-- contact us & dark purple footer -->
+    <footer class="bg-dark-purple text-white py-12 px-[10%] rounded-tl-[100px]">
+        <div class="max-w-xl mx-auto flex flex-col gap-8 text-left">
+            <form class="contact-form flex flex-col gap-5" novalidate>
+                <div>
+                    <h3 class="font-display text-[1.8rem] font-bold text-primary text-center tracking-[2px]">
+                        Contact Us
+                    </h3>
                 </div>
-                <small class="error-message" id="name-error"></small>
+
+                <!-- Name Field -->
+                <div class="flex flex-col gap-1.5">
+                    <label for="contact-name" class="text-white font-medium text-sm">Name</label>
+                    <input type="text" id="contact-name" name="name" placeholder="Your Name" required
+                        class="w-full bg-white text-body placeholder:text-gray-light rounded-md px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary">
+                    <small class="text-red-400 text-xs min-h-4" id="name-error"></small>
+                </div>
+
+                <!-- Email Field -->
+                <div class="flex flex-col gap-1.5">
+                    <label for="contact-email" class="text-white font-medium text-sm">Email</label>
+                    <input type="email" id="contact-email" name="email" placeholder="Your Email" required
+                        class="w-full bg-white text-body placeholder:text-gray-light rounded-md px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary">
+                    <small class="text-red-400 text-xs min-h-4" id="email-error"></small>
+                </div>
+
+                <!-- Message Field -->
+                <div class="flex flex-col gap-1.5">
+                    <label for="contact-message" class="text-white font-medium text-sm">Message</label>
+                    <textarea id="contact-message" name="message" rows="4" placeholder="Your Message" required
+                        class="w-full bg-white text-body placeholder:text-gray-light rounded-md px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                    <small class="text-red-400 text-xs min-h-4" id="message-error"></small>
+                </div>
+
+                <button type="submit" class="w-full sm:w-auto self-start bg-primary text-white border-2 border-white/20 px-6 py-2.5 rounded-[5px] font-bold hover:bg-primary/90 transition cursor-pointer">
+                    Submit
+                </button>
+            </form>
+
+            <div class="text-center text-white/70 text-xs pt-4 border-t border-white/10">
+                <p>&copy; <span id="current-year">2026</span> Your Considerate Programming Platform. All rights reserved.</p>
             </div>
-            <div class="contact-input-group">
-                <label for="contact-email">Email</label>
-                <input type="email" id="contact-email" name="email" placeholder="Your Email" required>
-                <small class="error-message" id="email-error"></small>
-            </div>
-            <div class="contact-input-group">
-                <label for="contact-message">Message</label>
-                <textarea id="contact-message" name="message" rows="4" placeholder="Your Message" required></textarea>
-                <small class="error-message" id="message-error"></small>
-            </div>
-            <button type="submit" class="btn-primary-contact">Submit</button>
-        </form>
-        <div class="footer-landing">
-            <p>&copy; <span id="current-year">2026</span> Your Considerate Programming Platform. All rights reserved.</p>
         </div>
-    </div>
-    </section>
+    </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="script.js"></script>
 </body>

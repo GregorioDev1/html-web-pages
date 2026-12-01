@@ -1,38 +1,18 @@
-@import url('https://googleapis.com');
+@import "tailwindcss";
 
-/* color palette */
+@theme {
+  --color-primary: #8053FF;
+  --color-body: #23155B;
+  --color-gray-light: #817d8e;
+  --color-white: #ffffff;
+  --color-background: #f4f4f4;
+  --color-dark-purple: #1a0f47;
 
-:root {
-  --primary: #8053FF;
-  --body-text: #23155B;
-  --gray-light: #817d8e;
-  --white: #ffffff;
-  --bg-color: #f4f4f4;
-  --dark-purple: #1a0f47; 
-  
-  /* fonts */
-
-  --font-main: 'Martel Sans', 'Noto Sans Khojki', sans-serif;
+  --font-display: "Martel Sans", "Noto Sans Khojki", sans-serif;
+  --font-sans: "Martel Sans", "Noto Sans Khojki", sans-serif;
 }
-
-* {
-  box-sizing: border-box;
-  margin-left: 0;
-  margin-right: 0;
-}
-
-body {
-  font-family: var(--font-main);
-  background-color: var(--bg-color);
-  color: var(--body-text);
-  line-height: 1.5rem;
-  font-size: 0.9rem;
-  font-weight: 350;
-  margin: 0;
-}
-
-/* buttons - general*/
-
+/* PREVIOUS VANILLA CSS LEARNING REG
+/* buttons - general
 .btn-nav {
   display: inline-block;
   background-color: var(--primary);
@@ -93,7 +73,7 @@ header {
   cursor: pointer;
 }
 
-/* navbar */
+/* navbar
 
 .logo {
   display: flex;
@@ -160,7 +140,7 @@ nav {
   display: flex; 
 }
 
-/* hero section */
+/* hero section
 
 .hero-section {
   display: flex;
@@ -203,7 +183,7 @@ nav {
   gap: 0.5rem;
 }
 
-/*practice area*/
+/*practice area
 
 .practice-section {
   display: block;
@@ -254,7 +234,7 @@ nav {
   margin-bottom: 1.5rem;
 }
 
-/* full stops */
+/* full stops
 
 .mobile-hide-dot {
   margin-left: -0.25;
@@ -267,7 +247,7 @@ nav {
   display: none;
 }
 
-/* coders section */
+/* coders section
 
 .coders-section {
   justify-content: center;
@@ -349,7 +329,7 @@ nav {
   display: none;
 }
 
-/* managers section */
+/* managers section
 
 .managers-section {
   justify-content: center;
@@ -420,7 +400,7 @@ nav {
   padding: 2rem;
 }
 
-/* showcase section */
+/* showcase section
 
 .showcase-section {
   display: flex;
@@ -478,7 +458,7 @@ nav {
   font-size: 1rem;
 }
 
-/* testimonial section */
+/* testimonial section
 .testimonial-section {
   padding: 0rem 5%;
   text-align: center;
@@ -531,7 +511,7 @@ nav {
   padding: 2rem;
 }
 
-/* contact us */
+/* contact us
 
 .contact-section {
   background-color: var(--dark-purple);
@@ -657,7 +637,7 @@ nav {
   min-height: 1.2em;
 }
 
-/* sign up join page */
+/* sign up join page
 
 .logo1 {
   text-decoration: none;
@@ -694,7 +674,7 @@ nav {
   background-color: var(--bg-color);
 
 }
- /*image */
+ /*image
 
 .split-coding {
   display: block;
@@ -769,7 +749,7 @@ nav {
   text-decoration: none;
 }
 
-/* signin page */
+/* signin page
 
 .signin-form h2 {
   justify-content: center;
@@ -818,7 +798,7 @@ nav {
   text-decoration: none
 }
 
-/*footer */
+/*footer
 
 .footer {
   padding: 1rem;
@@ -833,7 +813,7 @@ nav {
   color: var(--white);
 }
 
-/* Sizing */
+/* Sizing
 
 @media (max-width: 767px) {
 
@@ -1046,3 +1026,5 @@ nav {
     text-transform: uppercase;
   }
 }
+
+*/
