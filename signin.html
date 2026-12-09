@@ -6,7 +6,7 @@
     <title>Sign In - Code CLA</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Martel+Sans:wght@300;400;600;700;800&family=Noto+Sans+Khojki&display=swap" rel="stylesheet">
+    <link href="https://googleapis.com" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
       @theme {
@@ -20,6 +20,32 @@
         --font-display: "Martel Sans", "Noto Sans Khojki", sans-serif;
         --font-sans: "Martel Sans", "Noto Sans Khojki", sans-serif;
       }
+
+      @layer components {
+        .auth-split {
+          @apply flex-1 grid grid-cols-1 lg:grid-cols-2;
+        }
+
+        .auth-panel-left {
+          @apply bg-dark-purple text-white flex flex-col items-center justify-center p-10 lg:p-16;
+        }
+
+        .auth-panel-right {
+          @apply bg-background flex items-center justify-center p-6 sm:p-12;
+        }
+
+        .auth-card {
+          @apply bg-white w-full max-w-100 p-6 rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.04)] flex flex-col justify-center gap-2.5;
+        }
+
+        .auth-input {
+          @apply w-full bg-background text-body placeholder:text-gray-light border border-gray-light/30 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary;
+        }
+
+        .auth-submit-btn {
+          @apply block w-[60%] mx-auto mt-2 py-3.5 px-4 rounded-lg bg-body text-white font-sans text-base font-bold hover:bg-primary transition cursor-pointer;
+        }
+      }
     </style>
 </head>
 <body class="bg-background text-body font-sans text-[0.9rem] leading-6 font-light antialiased min-h-screen flex flex-col">
@@ -32,16 +58,17 @@
             </div>
         </nav>
     </header>
-<!-- Main Two-Column Split Layout -->
-    <main class="flex-1 grid grid-cols-1 lg:grid-cols-2">
+
+    <!-- Main Two-Column Split Layout -->
+    <main class="auth-split">
         <!-- Left Panel: Dark Purple with Coder Illustration -->
-        <section class="bg-dark-purple text-white flex flex-col items-center justify-center p-10 lg:p-16">
+        <section class="auth-panel-left">
             <img src="assets/coding.png" alt="Coder illustration" class="w-full max-w-sm object-contain">
         </section>
 
         <!-- Right Panel: White Form Card -->
-        <section class="bg-background flex items-center justify-center p-6 sm:p-12">
-            <form action="signin.html" method="post" class="signin-form bg-white w-full max-w-100 p-6 rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.04)] flex flex-col justify-center gap-2.5">
+        <section class="auth-panel-right">
+            <form action="signin.html" method="post" class="signin-form auth-card">
                 <div>
                     <h2 class="font-display text-2xl font-bold text-primary text-center mb-2">
                         Welcome Back!
@@ -49,16 +76,14 @@
                 </div>
 
                 <div>
-                    <input type="email" name="email" id="email" placeholder="Email" required
-                        class="w-full bg-background text-body placeholder:text-gray-light border border-gray-light/30 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary">
+                    <input type="email" name="email" id="email" placeholder="Email" required class="auth-input">
                 </div>
 
                 <div>
-                    <input type="password" name="password" id="password" autocomplete="current-password" placeholder="Password" required
-                        class="w-full bg-background text-body placeholder:text-gray-light border border-gray-light/30 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary">
+                    <input type="password" name="password" id="password" autocomplete="current-password" placeholder="Password" required class="auth-input">
                 </div>
 
-                <button type="submit" class="block w-[60%] mx-auto mt-2 py-3.5 px-4 rounded-lg bg-body text-white font-sans text-base font-bold hover:bg-primary transition cursor-pointer">
+                <button type="submit" class="auth-submit-btn">
                     Login
                 </button>
 
